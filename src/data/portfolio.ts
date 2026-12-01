@@ -45,7 +45,11 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+2349037624245",
   linkedin: "https://www.linkedin.com/in/saviour-henry-samuel-a468b3430/",
   github: "https://github.com/SAVDEV-TECH",
-  siteUrl: "https://savdev-portfolio.vercel.app",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://2027portfolio.vercel.app"),
 } as const;
 
 export const NAV_LINKS = [
